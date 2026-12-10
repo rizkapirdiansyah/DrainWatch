@@ -1,61 +1,55 @@
 import { Form, Head } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
+import PasskeyVerify from '@/components/passkey-verify';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
 import { store } from '@/routes/password/confirm';
-/* @chisel-passkeys */
 import {
     index as confirmOptions,
     store as confirmStore,
 } from '@/actions/Laravel/Passkeys/Http/Controllers/PasskeyConfirmationController';
-import PasskeyVerify from '@/components/passkey-verify';
-/* @end-chisel-passkeys */
 
 export default function ConfirmPassword() {
     return (
         <>
-            <Head title="Confirm password" />
+            <Head title="Konfirmasi Kata Sandi - DrainWatch" />
 
-            {/* @chisel-passkeys */}
             <PasskeyVerify
                 routes={{
                     options: confirmOptions(),
                     submit: confirmStore(),
                 }}
-                label="Confirm with passkey"
-                loadingLabel="Confirming..."
-                separator="Or confirm with password"
+                label="Konfirmasi dengan Passkey"
+                loadingLabel="Memverifikasi..."
+                separator="Atau konfirmasi dengan kata sandi"
             />
-            {/* @end-chisel-passkeys */}
 
             <Form {...store.form()} resetOnSuccess={['password']}>
                 {({ processing, errors }) => (
-                    <div className="space-y-6">
-                        <div className="grid gap-2">
-                            <Label htmlFor="password">Password</Label>
+                    <div className="space-y-5">
+                        <div className="grid gap-1.5">
+                            <Label htmlFor="password">Kata Sandi</Label>
                             <PasswordInput
                                 id="password"
                                 name="password"
-                                placeholder="Password"
+                                placeholder="Masukkan kata sandi Anda"
                                 autoComplete="current-password"
                                 autoFocus
+                                className="h-10"
                             />
 
                             <InputError message={errors.password} />
                         </div>
 
-                        <div className="flex items-center">
-                            <Button
-                                className="w-full"
-                                disabled={processing}
-                                data-test="confirm-password-button"
-                            >
-                                {processing && <Spinner />}
-                                Confirm password
-                            </Button>
-                        </div>
+                        <Button
+                            className="h-10 w-full font-semibold"
+                            loading={processing}
+                            loadingText="Memverifikasi..."
+                            data-test="confirm-password-button"
+                        >
+                            Konfirmasi Kata Sandi
+                        </Button>
                     </div>
                 )}
             </Form>
@@ -64,7 +58,7 @@ export default function ConfirmPassword() {
 }
 
 ConfirmPassword.layout = {
-    title: 'Confirm password',
+    title: 'Konfirmasi Kata Sandi',
     description:
-        'This is a secure area of the application. Please confirm your password before continuing.',
+        'Area ini memerlukan verifikasi identitas. Masukkan kata sandi Anda untuk melanjutkan.',
 };

@@ -14,8 +14,10 @@ class RegisterResponse implements RegisterResponseContract
 
     public function toResponse($request): Response
     {
+        $targetUrl = $this->determineRedirectTarget($request, Fortify::redirects('register'));
+
         return $request->wantsJson()
-            ? new JsonResponse(['two_factor' => false], 201)
-            : redirect()->intended($this->redirectPathForCurrentTeam($request, Fortify::redirects('register')));
+            ? new JsonResponse(['two_factor' => false, 'redirect' => $targetUrl], 201)
+            : redirect()->to($targetUrl);
     }
 }

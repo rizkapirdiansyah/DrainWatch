@@ -32,11 +32,13 @@ class CreateNewUser implements CreatesNewUsers
         ])->validate();
 
         return DB::transaction(function () use ($input) {
-            $user = User::create([
+            $user = new User([
                 'name' => $input['name'],
                 'email' => $input['email'],
                 'password' => $input['password'],
             ]);
+            $user->role = 'masyarakat';
+            $user->save();
 
             $this->createTeam->handle($user, $user->name."'s Team", isPersonal: true);
 

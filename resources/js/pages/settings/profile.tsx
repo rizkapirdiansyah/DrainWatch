@@ -1,7 +1,4 @@
-import { Form, Head, usePage } from '@inertiajs/react';
-/* @chisel-email-verification */
-import { Link } from '@inertiajs/react';
-/* @end-chisel-email-verification */
+import { Form, Head, Link, usePage } from '@inertiajs/react';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
@@ -10,39 +7,33 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/profile';
-import type { Auth } from '@/types';
-/* @chisel-email-verification */
 import { send } from '@/routes/verification';
-/* @end-chisel-email-verification */
+import type { Auth } from '@/types';
 
 type PageProps = {
     auth: Auth;
 };
 
-export default function Profile(
-    /* @chisel-email-verification */
-    {
-        mustVerifyEmail,
-        status,
-    }: {
-        mustVerifyEmail: boolean;
-        status?: string;
-    },
-    /* @end-chisel-email-verification */
-) {
+export default function Profile({
+    mustVerifyEmail,
+    status,
+}: {
+    mustVerifyEmail: boolean;
+    status?: string;
+}) {
     const { auth } = usePage<PageProps>().props;
 
     return (
         <>
-            <Head title="Profile settings" />
+            <Head title="Profil Saya - DrainWatch" />
 
-            <h1 className="sr-only">Profile settings</h1>
+            <h1 className="sr-only">Profil Saya</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Profile"
-                    description="Update your name and email address"
+                    title="Informasi Profil"
+                    description="Perbarui nama tampilan dan alamat email akun DrainWatch Anda"
                 />
 
                 <Form
@@ -50,83 +41,89 @@ export default function Profile(
                     options={{
                         preserveScroll: true,
                     }}
-                    className="space-y-6"
+                    className="space-y-5"
                 >
-                    {({ processing, errors }) => (
+                    {({ processing, errors, recentlySuccessful }) => (
                         <>
-                            <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                            <div className="grid gap-1.5">
+                                <Label htmlFor="name">Nama Lengkap</Label>
 
                                 <Input
                                     id="name"
-                                    className="mt-1 block w-full"
+                                    className="h-10 w-full"
                                     defaultValue={auth.user.name}
                                     name="name"
                                     required
                                     autoComplete="name"
-                                    placeholder="Full name"
+                                    placeholder="Nama lengkap"
                                 />
 
                                 <InputError
-                                    className="mt-2"
+                                    className="mt-1"
                                     message={errors.name}
                                 />
                             </div>
 
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
+                            <div className="grid gap-1.5">
+                                <Label htmlFor="email">Alamat Email</Label>
 
                                 <Input
                                     id="email"
                                     type="email"
-                                    className="mt-1 block w-full"
+                                    className="h-10 w-full"
                                     defaultValue={auth.user.email}
                                     name="email"
                                     required
                                     autoComplete="username"
-                                    placeholder="Email address"
+                                    placeholder="nama@email.com"
                                 />
 
                                 <InputError
-                                    className="mt-2"
+                                    className="mt-1"
                                     message={errors.email}
                                 />
                             </div>
 
-                            {/* @chisel-email-verification */}
                             {mustVerifyEmail &&
                                 auth.user.email_verified_at === null && (
-                                    <div>
-                                        <p className="-mt-4 text-sm text-muted-foreground">
-                                            Your email address is unverified.{' '}
+                                    <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5 text-sm text-amber-800 dark:text-amber-300">
+                                        <p>
+                                            Alamat email Anda belum
+                                            terverifikasi.{' '}
                                             <Link
                                                 href={send()}
                                                 as="button"
-                                                className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                                                className="cursor-pointer font-medium text-foreground underline underline-offset-4 hover:text-primary"
                                             >
-                                                Click here to re-send the
-                                                verification email.
+                                                Klik di sini untuk mengirim
+                                                ulang tautan verifikasi.
                                             </Link>
                                         </p>
 
                                         {status ===
                                             'verification-link-sent' && (
-                                            <div className="mt-2 text-sm font-medium text-green-600">
-                                                A new verification link has been
-                                                sent to your email address.
+                                            <div className="mt-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                                                Tautan verifikasi baru telah
+                                                dikirim ke email Anda.
                                             </div>
                                         )}
                                     </div>
                                 )}
-                            {/* @end-chisel-email-verification */}
 
                             <div className="flex items-center gap-4">
                                 <Button
-                                    disabled={processing}
+                                    loading={processing}
+                                    loadingText="Menyimpan..."
                                     data-test="update-profile-button"
                                 >
-                                    Save
+                                    Simpan Perubahan
                                 </Button>
+
+                                {recentlySuccessful && (
+                                    <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                                        Perubahan tersimpan.
+                                    </p>
+                                )}
                             </div>
                         </>
                     )}
@@ -141,7 +138,7 @@ export default function Profile(
 Profile.layout = {
     breadcrumbs: [
         {
-            title: 'Profile settings',
+            title: 'Profil Saya',
             href: edit(),
         },
     ],

@@ -45,18 +45,18 @@ export default function ManageTwoFactor(props: Props) {
     }
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 border-t border-border pt-8">
             <Heading
                 variant="small"
-                title="Two-factor authentication"
-                description="Manage your two-factor authentication settings"
+                title="Autentikasi Dua Faktor (2FA)"
+                description="Tambahkan lapisan perlindungan ekstra saat masuk ke akun DrainWatch"
             />
             {twoFactorEnabled ? (
                 <div className="flex flex-col items-start justify-start space-y-4">
                     <p className="text-sm text-muted-foreground">
-                        You will be prompted for a secure, random pin during
-                        login, which you can retrieve from the TOTP-supported
-                        application on your phone.
+                        Saat masuk, Anda akan diminta memasukkan kode OTP acak
+                        yang dihasilkan oleh aplikasi autentikator di ponsel
+                        Anda.
                     </p>
 
                     <div className="relative inline">
@@ -65,9 +65,10 @@ export default function ManageTwoFactor(props: Props) {
                                 <Button
                                     variant="destructive"
                                     type="submit"
-                                    disabled={processing}
+                                    loading={processing}
+                                    loadingText="Menonaktifkan..."
                                 >
-                                    Disable 2FA
+                                    Nonaktifkan 2FA
                                 </Button>
                             )}
                         </Form>
@@ -82,17 +83,16 @@ export default function ManageTwoFactor(props: Props) {
             ) : (
                 <div className="flex flex-col items-start justify-start space-y-4">
                     <p className="text-sm text-muted-foreground">
-                        When you enable two-factor authentication, you will be
-                        prompted for a secure pin during login. This pin can be
-                        retrieved from a TOTP-supported application on your
-                        phone.
+                        Dengan mengaktifkan autentikasi dua faktor, akun Anda
+                        memerlukan kode keamanan TOTP dari aplikasi autentikator
+                        saat login.
                     </p>
 
                     <div>
                         {hasSetupData ? (
                             <Button onClick={() => setShowSetupModal(true)}>
                                 <ShieldCheck />
-                                Continue setup
+                                Lanjutkan Pengaturan 2FA
                             </Button>
                         ) : (
                             <Form
@@ -100,8 +100,12 @@ export default function ManageTwoFactor(props: Props) {
                                 onSuccess={() => setShowSetupModal(true)}
                             >
                                 {({ processing }) => (
-                                    <Button type="submit" disabled={processing}>
-                                        Enable 2FA
+                                    <Button
+                                        type="submit"
+                                        loading={processing}
+                                        loadingText="Mengaktifkan..."
+                                    >
+                                        Aktifkan 2FA
                                     </Button>
                                 )}
                             </Form>

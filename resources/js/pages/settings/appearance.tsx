@@ -6,15 +6,15 @@ import { edit as editAppearance } from '@/routes/appearance';
 export default function Appearance() {
     return (
         <>
-            <Head title="Appearance settings" />
+            <Head title="Preferensi Tampilan - DrainWatch" />
 
-            <h1 className="sr-only">Appearance settings</h1>
+            <h1 className="sr-only">Preferensi Tampilan</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Appearance settings"
-                    description="Update the appearance settings for your account"
+                    title="Preferensi Tampilan"
+                    description="Sesuaikan mode tema terang, gelap, atau mengikuti pengaturan sistem perangkat Anda"
                 />
                 <AppearanceTabs />
             </div>
@@ -25,7 +25,7 @@ export default function Appearance() {
 Appearance.layout = {
     breadcrumbs: [
         {
-            title: 'Appearance settings',
+            title: 'Preferensi Tampilan',
             href: editAppearance(),
         },
     ],

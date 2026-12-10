@@ -24,6 +24,29 @@ return Application::configure(basePath: dirname(__DIR__))
             AddLinkHeadersForPreloadedAssets::class,
             SetTeamUrlDefaults::class,
         ]);
+
+        $middleware->alias([
+            'admin' => \App\Http\Middleware\EnsureAdmin::class,
+            'signed' => \App\Http\Middleware\ValidateSignature::class,
+        ]);
+
+        $middleware->redirectUsersTo(function (Request $request) {
+            $user = $request->user();
+
+            if ($user && $user->isAdmin()) {
+                return route('admin.dashboard', absolute: false);
+            }
+
+            if ($user) {
+                $team = $user->currentTeam ?? $user->personalTeam();
+
+                if ($team) {
+                    return route('dashboard', ['current_team' => $team->slug], absolute: false);
+                }
+            }
+
+            return '/';
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

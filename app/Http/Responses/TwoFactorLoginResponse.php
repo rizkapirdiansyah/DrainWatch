@@ -14,8 +14,10 @@ class TwoFactorLoginResponse implements TwoFactorLoginResponseContract
 
     public function toResponse($request): Response
     {
+        $targetUrl = $this->determineRedirectTarget($request, Fortify::redirects('login'));
+
         return $request->wantsJson()
-            ? new JsonResponse(['two_factor' => false], 200)
-            : redirect()->intended($this->redirectPathForCurrentTeam($request, Fortify::redirects('login')));
+            ? new JsonResponse(['two_factor' => false, 'redirect' => $targetUrl], 200)
+            : redirect()->to($targetUrl);
     }
 }

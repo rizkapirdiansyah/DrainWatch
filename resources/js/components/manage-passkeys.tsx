@@ -14,12 +14,12 @@ export type Props = {
 const EmptyState = () => {
     return (
         <div className="p-8 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
-                <KeyRound className="h-7 w-7 text-muted-foreground" />
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-muted">
+                <KeyRound className="h-6 w-6 text-muted-foreground" />
             </div>
-            <p className="font-medium">No passkeys yet</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-                Add a passkey to sign in without a password
+            <p className="text-sm font-medium">Belum ada Passkey terdaftar</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+                Tambahkan Passkey untuk masuk dengan aman tanpa kata sandi
             </p>
         </div>
     );
@@ -44,14 +44,14 @@ export default function ManagePasskeys(props: Props) {
     }
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 border-t border-border pt-8">
             <Heading
                 variant="small"
-                title="Passkeys"
-                description="Manage your passkeys for passwordless sign-in"
+                title="Passkey Perangkat"
+                description="Kelola Passkey untuk masuk tanpa kata sandi menggunakan autentikasi biometrik perangkat"
             />
 
-            <div className="overflow-hidden rounded-lg border border-border">
+            <div className="overflow-hidden rounded-xl border border-border">
                 {passkeys.length > 0 ? (
                     passkeys.map((passkey) => (
                         <PasskeyItem

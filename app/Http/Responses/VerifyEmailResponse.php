@@ -14,8 +14,21 @@ class VerifyEmailResponse implements VerifyEmailResponseContract
 
     public function toResponse($request): Response
     {
+        // Clear any residual email/verify intended URL so it doesn't loop
+        $intended = $request->session()->get('url.intended');
+        if ($intended && str_contains($intended, 'email/verify')) {
+            $request->session()->forget('url.intended');
+        }
+
+        $user = $request->user();
+        if ($user && ($user->role === 'admin' || (method_exists($user, 'isAdmin') && $user->isAdmin()))) {
+            $targetUrl = route('admin.dashboard', absolute: false).'?verified=1';
+        } else {
+            $targetUrl = $this->redirectPathForCurrentTeam($request, Fortify::redirects('email-verification')).'?verified=1';
+        }
+
         return $request->wantsJson()
             ? new JsonResponse('', 204)
-            : redirect()->intended($this->redirectPathForCurrentTeam($request, Fortify::redirects('email-verification')).'?verified=1');
+            : redirect()->to($targetUrl);
     }
 }

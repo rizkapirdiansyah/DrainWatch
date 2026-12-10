@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { LogOut, Settings } from 'lucide-react';
+import { LogOut, Palette, Shield, UserRound } from 'lucide-react';
 import {
     DropdownMenuGroup,
     DropdownMenuItem,
@@ -9,7 +9,9 @@ import {
 import { UserInfo } from '@/components/user-info';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { logout } from '@/routes';
-import { edit } from '@/routes/profile';
+import { edit as appearanceEdit } from '@/routes/appearance';
+import { edit as profileEdit } from '@/routes/profile';
+import { edit as securityEdit } from '@/routes/security';
 import type { User } from '@/types';
 
 type Props = {
@@ -27,35 +29,57 @@ export function UserMenuContent({ user }: Props) {
     return (
         <>
             <DropdownMenuLabel className="p-0 font-normal">
-                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                    <UserInfo user={user} showEmail={true} />
+                <div className="flex items-center gap-2.5 px-2 py-2 text-left text-sm">
+                    <UserInfo user={user} showEmail={true} tone="surface" />
                 </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
                 <DropdownMenuItem asChild>
                     <Link
-                        className="block w-full cursor-pointer"
-                        href={edit()}
+                        className="flex w-full cursor-pointer items-center"
+                        href={profileEdit()}
                         prefetch
                         onClick={cleanup}
                     >
-                        <Settings className="mr-2" />
-                        Settings
+                        <UserRound className="mr-2 size-4 text-muted-foreground" />
+                        <span>Profil Saya</span>
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                    <Link
+                        className="flex w-full cursor-pointer items-center"
+                        href={securityEdit()}
+                        prefetch
+                        onClick={cleanup}
+                    >
+                        <Shield className="mr-2 size-4 text-muted-foreground" />
+                        <span>Keamanan Akun</span>
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                    <Link
+                        className="flex w-full cursor-pointer items-center"
+                        href={appearanceEdit()}
+                        prefetch
+                        onClick={cleanup}
+                    >
+                        <Palette className="mr-2 size-4 text-muted-foreground" />
+                        <span>Preferensi Tampilan</span>
                     </Link>
                 </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
                 <Link
-                    className="block w-full cursor-pointer"
+                    className="flex w-full cursor-pointer items-center text-destructive focus:text-destructive"
                     href={logout()}
                     as="button"
                     onClick={handleLogout}
                     data-test="logout-button"
                 >
-                    <LogOut className="mr-2" />
-                    Log out
+                    <LogOut className="mr-2 size-4" />
+                    <span>Keluar</span>
                 </Link>
             </DropdownMenuItem>
         </>

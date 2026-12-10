@@ -1,41 +1,74 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useInitials } from '@/hooks/use-initials';
-import type { Team, User } from '@/types';
+import { cn } from '@/lib/utils';
+import type { User } from '@/types';
 
 export function UserInfo({
     user,
     showEmail = false,
-    team = null,
+    tone = 'sidebar',
 }: {
     user: User;
     showEmail?: boolean;
-    team?: Team | null;
+    tone?: 'sidebar' | 'surface';
 }) {
     const getInitials = useInitials();
     const showAvatar = Boolean(user.avatar && user.avatar !== '');
+    const isSidebar = tone === 'sidebar';
 
     return (
         <>
-            <Avatar className="h-8 w-8 overflow-hidden rounded-lg">
+            <Avatar className="h-8 w-8 shrink-0 overflow-hidden rounded-lg border border-sidebar-border/60">
                 {showAvatar ? (
                     <AvatarImage src={user.avatar} alt={user.name} />
                 ) : null}
-                <AvatarFallback className="rounded-lg text-black dark:text-white">
+                <AvatarFallback
+                    className={cn(
+                        'rounded-lg text-xs font-semibold',
+                        isSidebar
+                            ? 'bg-sidebar-primary/25 text-sidebar-foreground'
+                            : 'bg-primary/12 text-primary',
+                    )}
+                >
                     {getInitials(user.name)}
                 </AvatarFallback>
             </Avatar>
-            <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{user.name}</span>
-                {team ? (
-                    <span className="truncate text-xs text-muted-foreground">
-                        {team.name}
-                    </span>
-                ) : null}
-                {!team && showEmail ? (
-                    <span className="truncate text-xs text-muted-foreground">
+            <div className="min-w-0 flex-1 overflow-hidden text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
+                <p
+                    className={cn(
+                        'truncate font-medium',
+                        isSidebar
+                            ? 'text-sidebar-foreground'
+                            : 'text-foreground',
+                    )}
+                >
+                    {user.name}
+                </p>
+                {showEmail ? (
+                    <p
+                        className={cn(
+                            'truncate text-xs',
+                            isSidebar
+                                ? 'text-sidebar-foreground/65'
+                                : 'text-muted-foreground',
+                        )}
+                    >
                         {user.email}
-                    </span>
-                ) : null}
+                    </p>
+                ) : (
+                    <p
+                        className={cn(
+                            'truncate text-[11px] font-normal',
+                            isSidebar
+                                ? 'text-sidebar-foreground/65'
+                                : 'text-muted-foreground',
+                        )}
+                    >
+                        {user.role === 'admin'
+                            ? 'Petugas Admin'
+                            : 'Warga Pelapor'}
+                    </p>
+                )}
             </div>
         </>
     );
